@@ -1,11 +1,11 @@
-import { isConstrainedDevice } from '@/utils/device';
+import { isPortraitMobile } from '@/utils/device';
 
 export const MEDIA_CONFIG = {
   totalScrollFrames: 288,
   framePathPrefix: '/frames/ezgif-frame-',
   frameQueryTag: 'hd=1080',
   introVideoDesktopUrl: '/media/intro-hd.mp4?v=coral-v1',
-  introVideoMobileUrl: '/media/intro-mobile.mp4?v=coral-v1',
+  introVideoMobileUrl: '/media/intro-mobile.mp4?v=portrait-9x16',
   themeAudioUrl: '/media/theme.mp3',
   themeAudioVolume: 0.5,
   upIsDownImageUrl: '/media/up-is-down-ship.jpg',
@@ -19,7 +19,7 @@ export const MEDIA_CONFIG = {
 } as const;
 
 export function getIntroVideoUrl(): string {
-  return isConstrainedDevice()
+  return isPortraitMobile()
     ? MEDIA_CONFIG.introVideoMobileUrl
     : MEDIA_CONFIG.introVideoDesktopUrl;
 }

@@ -61,27 +61,16 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({
 
   return (
     <div className={`video-stage ${fading ? 'video-stage--fading' : ''}`}>
-      <div className="video-portrait-ambient" aria-hidden="true" />
-      <p className="video-portrait-caption video-portrait-caption--top" aria-hidden="true">
-        Synapse’27 · The Voyage Begins
-      </p>
-
-      <div className="video-frame-shell">
-        <video
-          ref={videoRef}
-          className="intro-video-el"
-          src={getIntroVideoUrl()}
-          muted
-          playsInline
-          preload="auto"
-          onEnded={finishVideo}
-          onError={finishVideo}
-        />
-      </div>
-
-      <p className="video-portrait-caption video-portrait-caption--bottom" aria-hidden="true">
-        Rotate for widescreen · Full voyage in view
-      </p>
+      <video
+        ref={videoRef}
+        className="intro-video-el"
+        src={getIntroVideoUrl()}
+        muted
+        playsInline
+        preload="auto"
+        onEnded={finishVideo}
+        onError={finishVideo}
+      />
 
       <div className="video-hud">
         <button
