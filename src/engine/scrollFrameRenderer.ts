@@ -178,11 +178,19 @@ export class ScrollFrameRenderer {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
 
-    const scale = Math.max(cw / imgW, ch / imgH);
+    const isPortrait = cw < ch;
+    const scale = isPortrait
+      ? Math.min(cw / imgW, ch / imgH)
+      : Math.max(cw / imgW, ch / imgH);
     const dw = imgW * scale;
     const dh = imgH * scale;
     const dx = (cw - dw) * 0.5;
     const dy = (ch - dh) * 0.5;
+
+    if (isPortrait) {
+      ctx.fillStyle = '#050b10';
+      ctx.fillRect(0, 0, cw, ch);
+    }
 
     ctx.globalAlpha = 1;
     ctx.drawImage(params.frameA, dx, dy, dw, dh);

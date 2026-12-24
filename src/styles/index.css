@@ -395,7 +395,11 @@ button:focus-visible {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: #000;
+  background: #04090d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   transition: opacity 0.45s ease;
 }
 
@@ -404,11 +408,92 @@ button:focus-visible {
   pointer-events: none;
 }
 
+.video-portrait-ambient,
+.video-portrait-caption {
+  display: none;
+}
+
+.video-frame-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
 .intro-video-el {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Portrait mobile framing: show full 16:9 width so Synapse'27 & the whole fleet are 100% visible */
+@media (orientation: portrait) and (max-width: 900px) {
+  .video-portrait-ambient {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 90% 42% at 50% 48%, rgba(22, 92, 102, 0.42) 0%, rgba(7, 22, 29, 0.72) 55%, #04090d 100%),
+      linear-gradient(180deg, #050c12 0%, #091c24 50%, #04090d 100%);
+  }
+
+  .video-frame-shell {
+    width: 100vw;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 72dvh;
+    /* Softly feather top & bottom edges into the stormy ocean backdrop */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 7%,
+      black 93%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 7%,
+      black 93%,
+      transparent 100%
+    );
+  }
+
+  .intro-video-el {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .video-portrait-caption {
+    display: block;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: calc(100vw - 32px);
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 0.66rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: rgba(244, 203, 120, 0.72);
+    pointer-events: none;
+  }
+
+  .video-portrait-caption--top {
+    top: max(28px, 8dvh);
+  }
+
+  .video-portrait-caption--bottom {
+    bottom: max(84px, 13dvh);
+    font-size: 0.58rem;
+    letter-spacing: 0.24em;
+    color: rgba(191, 176, 147, 0.58);
+  }
 }
 
 .video-hud {
