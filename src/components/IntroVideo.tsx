@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
-import { MEDIA_CONFIG } from '@/config/media';
+import { getIntroVideoUrl } from '@/config/media';
 
 interface IntroVideoProps {
   readonly active: boolean;
@@ -64,7 +64,7 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({
       <video
         ref={videoRef}
         className="intro-video-el"
-        src={MEDIA_CONFIG.introVideoUrl}
+        src={getIntroVideoUrl()}
         muted
         playsInline
         preload="auto"

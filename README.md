@@ -15,8 +15,8 @@ The landing flow is orchestrated as a deterministic 3-stage state machine (`intr
    0° → 180° underwater Black Pearl flip + animated hover waves
         │  click "Join the Crew" (starts 50% theme soundtrack, releases WebGL2 context)
         ▼
-[2. IntroVideo (1080p @ 60fps MP4)]
-   14s continuous faststart voyage with coral/starfish Synapse'27 emergence
+[2. IntroVideo (Adaptive Faststart MP4)]
+   Crisp desktop HD / fast mobile H.264 stream with coral/starfish Synapse'27 emergence
         │  onEnded (explicitly unloads hardware video decoder)
         ▼
 [3. ScrollExperience (WebGL2 + LRU Preloader)]
@@ -50,7 +50,8 @@ The landing flow is orchestrated as a deterministic 3-stage state machine (`intr
 ├── public/
 │   ├── frames/                       # 288 Full HD (1920×1080) scroll-sequence frames
 │   └── media/
-│       ├── intro-hd-60fps.mp4        # 14s 1080p 60fps faststart intro video
+│       ├── intro-hd.mp4              # Crisp faststart H.264 intro stream (desktop)
+│       ├── intro-mobile.mp4          # Fast low-latency H.264 intro stream (mobile)
 │       ├── theme.mp3                 # Looping soundtrack (played at 50% volume)
 │       └── up-is-down-ship.jpg       # 1:1 HD underwater Black Pearl master texture
 └── src/

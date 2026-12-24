@@ -1,8 +1,11 @@
+import { isConstrainedDevice } from '@/utils/device';
+
 export const MEDIA_CONFIG = {
   totalScrollFrames: 288,
   framePathPrefix: '/frames/ezgif-frame-',
   frameQueryTag: 'hd=1080',
-  introVideoUrl: '/media/intro-hd-60fps.mp4?v=14s',
+  introVideoDesktopUrl: '/media/intro-hd.mp4?v=coral-v1',
+  introVideoMobileUrl: '/media/intro-mobile.mp4?v=coral-v1',
   themeAudioUrl: '/media/theme.mp3',
   themeAudioVolume: 0.5,
   upIsDownImageUrl: '/media/up-is-down-ship.jpg',
@@ -14,6 +17,12 @@ export const MEDIA_CONFIG = {
   velocityDampingRate: 10.0,
   maxMotionTrailWeight: 0.26,
 } as const;
+
+export function getIntroVideoUrl(): string {
+  return isConstrainedDevice()
+    ? MEDIA_CONFIG.introVideoMobileUrl
+    : MEDIA_CONFIG.introVideoDesktopUrl;
+}
 
 export function getScrollFrameUrl(index: number): string {
   const clamped = Math.max(0, Math.min(MEDIA_CONFIG.totalScrollFrames - 1, Math.round(index)));

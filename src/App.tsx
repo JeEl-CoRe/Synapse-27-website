@@ -4,7 +4,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { IntroVideo } from '@/components/IntroVideo';
 import { ScrollExperience } from '@/components/ScrollExperience';
 import { UpIsDownLoader } from '@/components/UpIsDownLoader';
-import { MEDIA_CONFIG } from '@/config/media';
+import { getIntroVideoUrl, MEDIA_CONFIG } from '@/config/media';
 import { framePreloader } from '@/engine/framePreloader';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import { useThemeAudio } from '@/hooks/useThemeAudio';
@@ -65,7 +65,7 @@ export const App: React.FC = () => {
     if (!isConstrained) {
       probeVideo = document.createElement('video');
       probeVideo.preload = 'auto';
-      probeVideo.src = MEDIA_CONFIG.introVideoUrl;
+      probeVideo.src = getIntroVideoUrl();
       probeVideo.addEventListener('canplaythrough', markVideoReady, { once: true });
       probeVideo.addEventListener('loadeddata', markVideoReady, { once: true });
       probeVideo.addEventListener('error', markVideoReady, { once: true });
